@@ -68,7 +68,7 @@ model cliente {
   fecha_actualizacion   DateTime?               @db.Timestamptz(6)
   empresa               empresa                 @relation(fields: [empresa_id], references: [empresa_id])
   conversacion_whatsapp conversacion_whatsapp[]
-  direccion             direccion?
+  direccion             direccion[] 
   entrega               entrega[]
   factura               factura[]
   movimiento_envase     movimiento_envase[]
@@ -170,29 +170,29 @@ model detalle_venta {
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 model direccion {
-  direccion_id     Int           @id @default(autoincrement())
-  cliente_id       Int           @unique(map: "uq_direccion_principal_cliente", where: raw("((es_principal = true) AND ((estado)::text = 'ACTIVO'::text))"))
-  sector_id        Int?
-  alias            String?       @db.VarChar(50)
-  calle_principal  String?       @db.VarChar(150)
-  calle_secundaria String?       @db.VarChar(150)
-  numero           String?       @db.VarChar(20)
-  referencia       String?
-  codigo_postal    String?       @db.VarChar(20)
-  latitud          Decimal?      @db.Decimal(10, 7)
-  longitud         Decimal?      @db.Decimal(10, 7)
-  es_principal     Boolean       @default(false)
-  estado           String        @default("ACTIVO") @db.VarChar(20)
-  cliente          cliente       @relation(fields: [cliente_id], references: [cliente_id], onDelete: Cascade)
-  sector           sector?       @relation(fields: [sector_id], references: [sector_id])
-  entrega          entrega[]
-  pedido           pedido[]
-  suscripcion      suscripcion[]
+  direccion_id      Int      @id @default(autoincrement())
+  cliente_id        Int
+  sector_id         Int?
+  alias             String?  @db.VarChar(50)
+  calle_principal   String?  @db.VarChar(150)
+  calle_secundaria  String?  @db.VarChar(150)
+  numero            String?  @db.VarChar(20)
+  referencia        String?
+  codigo_postal     String?  @db.VarChar(20)
+  latitud           Decimal? @db.Decimal(10, 7)
+  longitud          Decimal? @db.Decimal(10, 7)
+  es_principal      Boolean  @default(false)
+  estado            String   @default("ACTIVO") @db.VarChar(20)
 
-  @@index([cliente_id], map: "idx_direccion_cliente")
-  @@index([sector_id], map: "idx_direccion_sector")
+  cliente cliente @relation(fields: [cliente_id], references: [cliente_id], onDelete: Cascade)
+  sector  sector? @relation(fields: [sector_id], references: [sector_id])
+
+  entrega entrega[]
+  pedido  pedido[]
+  suscripcion suscripcion[]
+
+  @@unique([cliente_id], where: raw("(es_principal = true AND estado = 'ACTIVO')"), map: "uq_direccion_principal_cliente")
 }
-
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 model empresa {
   empresa_id          Int        @id @default(autoincrement())

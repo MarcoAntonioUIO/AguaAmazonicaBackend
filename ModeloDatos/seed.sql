@@ -85,7 +85,7 @@ SELECT setval('rol_rol_id_seq', 6);
 
 -- password_hash ficticio (bcrypt de "Password123!")
 INSERT INTO usuario (usuario_id, empresa_id, sucursal_id, nombre, apellido, cedula, telefono, email, password_hash, estado, ultimo_acceso) VALUES
-(1, 1, NULL, 'Carlos',  'Mendoza',  '1712345678', '0991110001', 'carlos.mendoza@aguapuradelvalle.com', '$2b$10$ejemploHashSuperAdmin001', 'ACTIVO', NOW() - INTERVAL '1 hour'),
+(1, 1, NULL, 'Carlos',  'Mendoza',  '1712345678', '0991110001', 'carlos.mendoza@aguapuradelvalle.com', '$argon2id$v=19$m=65536,t=3,p=4$Us2QWDpE3ySY8VGmwxsV+g$xbkrWcADppfhOMaCzAdUKhYSQFhwKaLPNRQ5ZqLj3Ws', 'ACTIVO', NOW() - INTERVAL '1 hour'),
 (2, 1, 1,    'María',   'Vega',     '1712345679', '0991110002', 'maria.vega@aguapuradelvalle.com',     '$2b$10$ejemploHashAdminSuc002',   'ACTIVO', NOW() - INTERVAL '2 hours'),
 (3, 1, 1,    'Luis',    'Paredes',  '1712345680', '0991110003', 'luis.paredes@aguapuradelvalle.com',   '$2b$10$ejemploHashVendedor003',  'ACTIVO', NOW() - INTERVAL '30 minutes'),
 (4, 1, 1,    'Diego',   'Salazar',  '1712345681', '0991110004', 'diego.salazar@aguapuradelvalle.com',  '$2b$10$ejemploHashRepart004',    'ACTIVO', NOW() - INTERVAL '15 minutes'),
